@@ -1,0 +1,27 @@
+{
+  "name": "daves-repo",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DaveTheGreat69/Daves-Repo.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/DaveTheGreat69/Daves-Repo/issues"
+  },
+  "homepage": "https://github.com/DaveTheGreat69/Daves-Repo#readme",
+  "devDependencies": {
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "chart.js": "^4.6.2"
+  }
+}
