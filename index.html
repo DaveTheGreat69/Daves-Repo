@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="A simple, beginner-friendly compound interest calculator." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Compound Interest Calculator</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#results">Skip to results</a>
+    <div class="layout">
+      <!-- LEFT: title, modes, inputs -->
+      <div class="col col-inputs">
+        <header class="site-header">
+          <h1>Compound Interest Calculator</h1>
+          <p class="lede">See how your money can grow. Change any number and the results update instantly.</p>
+        </header>
+
+        <nav class="modes" aria-label="Calculator mode">
+          <div class="segmented" role="tablist" aria-label="Choose what to calculate" id="mode-tabs">
+            <button type="button" role="tab" id="tab-grow" data-mode="grow" aria-controls="inputs-panel">Grow my money</button>
+            <button type="button" role="tab" id="tab-goal" data-mode="goal" aria-controls="inputs-panel">Reach a goal</button>
+            <button type="button" role="tab" id="tab-compare" data-mode="compare" aria-controls="inputs-panel">Compare</button>
+            <button type="button" role="tab" id="tab-retire" data-mode="retire" aria-controls="inputs-panel">Retirement</button>
+            <button type="button" role="tab" id="tab-simple" data-mode="simple" aria-controls="inputs-panel">Simple vs compound</button>
+          </div>
+          <p class="mode-desc" id="mode-desc" aria-live="polite"></p>
+        </nav>
+
+        <form id="inputs-panel" class="inputs" role="tabpanel" novalidate autocomplete="off">
+          <!-- Goal mode -->
+          <fieldset class="group" data-modes="goal">
+            <legend>Your goal</legend>
+
+            <div class="field">
+              <label for="target">Target amount</label>
+              <p class="help" id="target-help">The amount you want to end up with.</p>
+              <div class="input-wrap">
+                <span class="affix" data-currency-symbol aria-hidden="true">$</span>
+                <input id="target" name="target" type="text" inputmode="decimal" data-kind="money" aria-describedby="target-help target-msg" />
+              </div>
+              <p class="msg" id="target-msg" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <span class="label" id="solve-label">What should we work out?</span>
+              <p class="help" id="solve-help">Pick the unknown. We'll calculate it for you.</p>
+              <div class="choice" role="radiogroup" aria-labelledby="solve-label" aria-describedby="solve-help">
+                <label><input type="radio" name="solveFor" value="contribution" /><span>Monthly saving needed</span></label>
+                <label><input type="radio" name="solveFor" value="time" /><span>Time needed</span></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend data-legend-compare="Scenario A">The basics</legend>
+
+            <div class="field">
+              <label for="principal">Starting amount</label>
+              <p class="help" id="principal-help">The money you're putting in today.</p>
+              <div class="input-wrap">
+                <span class="affix" data-currency-symbol aria-hidden="true">$</span>
+                <input id="principal" name="principal" type="text" inputmode="decimal" data-kind="money" aria-describedby="principal-help principal-msg" />
+              </div>
+              <p class="msg" id="principal-msg" aria-live="polite"></p>
+            </div>
+
+            <div class="field" data-hide-when="solve-contribution">
+              <label for="contribution">Regular contribution</label>
+              <p class="help" id="contribution-help">How much you add on a schedule. Pick how often below.</p>
+              <div class="input-row">
+                <div class="input-wrap">
+                  <span class="affix" data-currency-symbol aria-hidden="true">$</span>
+                  <input id="contribution" name="contribution" type="text" inputmode="decimal" data-kind="money" aria-describedby="contribution-help contribution-msg" />
+                </div>
+                <div class="select-wrap">
+                  <label class="visually-hidden" for="contribFreq">How often you contribute</label>
+                  <select id="contribFreq" name="contribFreq">
+                    <option value="weekly">Weekly</option>
+                    <option value="biweekly">Every 2 weeks</option>
+                    <option value="monthly">Monthly</option>
+                    <option value="quarterly">Quarterly</option>
+                    <option value="yearly">Yearly</option>
+                  </select>
+                </div>
+              </div>
+              <p class="msg" id="contribution-msg" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="rate">Interest rate</label>
+              <p class="help" id="rate-help">How much your money grows per year, as a percent. Stock market averages are often quoted around 7%.</p>
+              <div class="input-wrap">
+                <input id="rate" name="rate" type="text" inputmode="decimal" data-kind="percent" aria-describedby="rate-help rate-msg" />
+                <span class="affix affix-end" aria-hidden="true">% a year</span>
+              </div>
+              <p class="msg" id="rate-msg" aria-live="polite"></p>
+            </div>
+
+            <fieldset class="field sub" data-hide-when="solve-time">
+              <legend class="label" id="horizon-label">How long</legend>
+              <p class="help" id="horizon-help">How long you'll let the money grow.</p>
+              <div class="input-row two">
+                <div class="input-wrap">
+                  <input id="years" name="years" type="text" inputmode="numeric" data-kind="int" aria-describedby="horizon-help years-msg" aria-label="Years" />
+                  <span class="affix affix-end" aria-hidden="true">years</span>
+                </div>
+                <div class="input-wrap">
+                  <input id="months" name="months" type="text" inputmode="numeric" data-kind="int" aria-describedby="horizon-help months-msg" aria-label="Months" />
+                  <span class="affix affix-end" aria-hidden="true">months</span>
+                </div>
+              </div>
+              <p class="msg" id="years-msg" aria-live="polite"></p>
+              <p class="msg" id="months-msg" aria-live="polite"></p>
+            </fieldset>
+          </fieldset>
+
+          <!-- Compare mode: scenario B -->
+          <fieldset class="group" data-modes="compare">
+            <legend>Scenario B</legend>
+            <p class="help group-help">Change one or two numbers to see what difference they make. Everything else matches scenario A.</p>
+
+            <div class="field">
+              <label for="bPrincipal">Starting amount (B)</label>
+              <p class="help" id="bPrincipal-help">Money put in today in scenario B.</p>
+              <div class="input-wrap">
+                <span class="affix" data-currency-symbol aria-hidden="true">$</span>
+                <input id="bPrincipal" name="bPrincipal" type="text" inputmode="decimal" data-kind="money" aria-describedby="bPrincipal-help bPrincipal-msg" />
+              </div>
+              <p class="msg" id="bPrincipal-msg" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="bContribution">Regular contribution (B)</label>
+              <p class="help" id="bContribution-help">Added on the same schedule as scenario A.</p>
+              <div class="input-wrap">
+                <span class="affix" data-currency-symbol aria-hidden="true">$</span>
+                <input id="bContribution" name="bContribution" type="text" inputmode="decimal" data-kind="money" aria-describedby="bContribution-help bContribution-msg" />
+              </div>
+              <p class="msg" id="bContribution-msg" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="bRate">Interest rate (B)</label>
+              <p class="help" id="bRate-help">Yearly growth rate for scenario B.</p>
+              <div class="input-wrap">
+                <input id="bRate" name="bRate" type="text" inputmode="decimal" data-kind="percent" aria-describedby="bRate-help bRate-msg" />
+                <span class="affix affix-end" aria-hidden="true">% a year</span>
+              </div>
+              <p class="msg" id="bRate-msg" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="bYears">How long (B)</label>
+              <p class="help" id="bYears-help">Years of growth for scenario B. Months match scenario A.</p>
+              <div class="input-wrap">
+                <input id="bYears" name="bYears" type="text" inputmode="numeric" data-kind="int" aria-describedby="bYears-help bYears-msg" />
+                <span class="affix affix-end" aria-hidden="true">years</span>
+              </div>
+              <p class="msg" id="bYears-msg" aria-live="polite"></p>
+            </div>
+          </fieldset>
+
+          <!-- Retirement mode -->
+          <fieldset class="group" data-modes="retire">
+            <legend>In retirement</legend>
+
+            <div class="field">
+              <label for="withdrawal">Monthly withdrawal</label>
+              <p class="help" id="withdrawal-help">How much you'll take out each month once you retire.</p>
+              <div class="input-wrap">
+                <span class="affix" data-currency-symbol aria-hidden="true">$</span>
+                <input id="withdrawal" name="withdrawal" type="text" inputmode="decimal" data-kind="money" aria-describedby="withdrawal-help withdrawal-msg" />
+              </div>
+              <p class="msg" id="withdrawal-msg" aria-live="polite"></p>
+            </div>
+
+            <div class="field toggle-field">
+              <label class="switch" for="raiseWithdrawals">
+                <input type="checkbox" role="switch" id="raiseWithdrawals" name="raiseWithdrawals" aria-describedby="raise-help" />
+                <span class="switch-track" aria-hidden="true"></span>
+                <span class="switch-text">Raise withdrawals with inflation</span>
+              </label>
+              <p class="help" id="raise-help">Take out a little more each year so your spending keeps up with rising prices. Uses the inflation rate under More options.</p>
+            </div>
+          </fieldset>
+
+          <details class="group more" id="more-options">
+            <summary><span>More options</span><span class="summary-hint">Compounding, timing, inflation, tax, currency</span></summary>
+
+            <div class="field">
+              <label for="compoundFreq">Compounding</label>
+              <p class="help" id="compoundFreq-help">How often interest is added to your balance. More often means slightly more growth.</p>
+              <div class="select-wrap full">
+                <select id="compoundFreq" name="compoundFreq" aria-describedby="compoundFreq-help">
+                  <option value="daily">Daily</option>
+                  <option value="monthly">Monthly</option>
+                  <option value="quarterly">Quarterly</option>
+                  <option value="yearly">Yearly</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="label" id="timing-label">When you contribute</span>
+              <p class="help" id="timing-help">Adding money at the start of each period gives it a little extra time to grow.</p>
+              <div class="choice" role="radiogroup" aria-labelledby="timing-label" aria-describedby="timing-help">
+                <label><input type="radio" name="timing" value="start" /><span>Start of period</span></label>
+                <label><input type="radio" name="timing" value="end" /><span>End of period</span></label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="contribIncrease">Yearly contribution increase</label>
+              <p class="help" id="contribIncrease-help">Raise your contribution by this much each year. For example, 3% to keep pace with pay rises.</p>
+              <div class="input-wrap">
+                <input id="contribIncrease" name="contribIncrease" type="text" inputmode="decimal" data-kind="percent" aria-describedby="contribIncrease-help contribIncrease-msg" />
+                <span class="affix affix-end" aria-hidden="true">% a year</span>
+              </div>
+              <p class="msg" id="contribIncrease-msg" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="inflation">Inflation rate</label>
+              <p class="help" id="inflation-help">How fast prices rise each year. Around 2–3% is typical.</p>
+              <div class="input-wrap">
+                <input id="inflation" name="inflation" type="text" inputmode="decimal" data-kind="percent" aria-describedby="inflation-help inflation-msg" />
+                <span class="affix affix-end" aria-hidden="true">% a year</span>
+              </div>
+              <p class="msg" id="inflation-msg" aria-live="polite"></p>
+            </div>
+
+            <div class="field toggle-field">
+              <label class="switch" for="realDollars">
+                <input type="checkbox" role="switch" id="realDollars" name="realDollars" aria-describedby="real-help" />
+                <span class="switch-track" aria-hidden="true"></span>
+                <span class="switch-text">Show results in today's money</span>
+              </label>
+              <p class="help" id="real-help">Adjusts for inflation so the numbers show what the money would buy today.</p>
+            </div>
+
+            <div class="field">
+              <label for="taxRate">Tax on gains (optional)</label>
+              <p class="help" id="taxRate-help">The share of each year's interest you pay in tax. Leave at 0 for tax-free accounts.</p>
+              <div class="input-wrap">
+                <input id="taxRate" name="taxRate" type="text" inputmode="decimal" data-kind="percent" aria-describedby="taxRate-help taxRate-msg" />
+                <span class="affix affix-end" aria-hidden="true">%</span>
+              </div>
+              <p class="msg" id="taxRate-msg" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="currency">Currency</label>
+              <p class="help" id="currency-help">Only changes how amounts are shown.</p>
+              <div class="select-wrap full">
+                <select id="currency" name="currency" aria-describedby="currency-help"></select>
+              </div>
+            </div>
+          </details>
+
+          <button type="button" class="btn btn-quiet" id="reset">Reset to defaults</button>
+        </form>
+      </div>
+
+      <!-- RIGHT: results -->
+      <div class="col col-results">
+        <main id="results" class="results" tabindex="-1" aria-labelledby="results-title">
+          <h2 id="results-title" class="visually-hidden">Results</h2>
+
+          <section class="headline" id="headline" aria-live="polite" aria-atomic="true"></section>
+          <dl class="stats" id="stats"></dl>
+
+          <section class="card" id="card-stack" aria-labelledby="stack-title">
+            <h3 id="stack-title">Balance over time</h3>
+            <p class="card-help" id="stack-help">Each bar is your balance at the end of a year: what you put in, plus interest earned.</p>
+            <div class="chart-box"><canvas id="chart-stack" role="img" aria-labelledby="stack-title stack-help"></canvas></div>
+          </section>
+
+          <section class="card" id="card-line" aria-labelledby="line-title">
+            <h3 id="line-title">Balance vs. money put in</h3>
+            <p class="card-help" id="line-help">The shaded gap is the interest you earned.</p>
+            <div class="chart-box"><canvas id="chart-line" role="img" aria-labelledby="line-title line-help"></canvas></div>
+          </section>
+
+          <section class="card" id="card-donut" aria-labelledby="donut-title">
+            <h3 id="donut-title">Where your final balance comes from</h3>
+            <div class="donut-row">
+              <div class="chart-box donut-box"><canvas id="chart-donut" role="img" aria-labelledby="donut-title donut-legend"></canvas></div>
+              <ul class="donut-legend" id="donut-legend"></ul>
+            </div>
+          </section>
+
+          <section class="card table-card" aria-labelledby="table-title">
+            <details id="table-details">
+              <summary><h3 id="table-title">Year-by-year table</h3><span class="summary-hint" id="table-hint">Tap to expand</span></summary>
+              <div class="table-wrap">
+                <table id="year-table">
+                  <caption class="visually-hidden" id="table-caption">Year-by-year breakdown</caption>
+                  <thead></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </details>
+            <button type="button" class="btn" id="export-csv">Download CSV</button>
+          </section>
+
+          <footer class="site-footer">
+            <p><strong>Disclaimer:</strong> for educational purposes, not financial advice. Results are estimates. Real returns vary year to year.</p>
+          </footer>
+        </main>
+      </div>
+    </div>
+
+    <button type="button" class="peek" id="peek" hidden aria-label="Jump to results">
+      <span class="peek-label" id="peek-label">Final balance</span>
+      <span class="peek-value" id="peek-value"></span>
+    </button>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
