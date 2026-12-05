@@ -1,0 +1,30 @@
+{
+  "name": "compound-interest-calculator",
+  "version": "1.0.0",
+  "description": "Beginner-friendly compound interest calculator (Vite + vanilla JS)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DaveTheGreat69/Daves-Repo.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/DaveTheGreat69/Daves-Repo/issues"
+  },
+  "homepage": "https://github.com/DaveTheGreat69/Daves-Repo#readme",
+  "devDependencies": {
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "chart.js": "^4.6.2"
+  },
+  "private": true,
+  "type": "module"
+}
